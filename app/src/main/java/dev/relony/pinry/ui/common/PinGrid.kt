@@ -2,7 +2,6 @@ package dev.relony.pinry.ui.common
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -64,6 +63,7 @@ fun PinGrid(
     modifier: Modifier = Modifier,
     gridState: LazyStaggeredGridState = rememberLazyStaggeredGridState(),
     header: (@Composable () -> Unit)? = null,
+    emptyText: String? = null,
 ) {
     val loadMore by rememberUpdatedState(onLoadMore)
     val menu = LocalPinMenu.current
@@ -102,13 +102,21 @@ fun PinGrid(
                     modifier = Modifier.animateItem(),
                 )
             }
-            if (!state.endReached || state.error != null) {
+            val nothing = emptyText != null && state.items.isEmpty()
+            if (!state.endReached || state.error != null || nothing) {
                 item(key = "footer", contentType = "footer", span = StaggeredGridItemSpan.FullLine) {
-                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                        if (state.error != null) {
-                            TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-                        } else {
-                            PinryLoadingIndicator()
+                    Column(
+                        Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        when {
+                            state.error != null -> {
+                                Text(stringResource(R.string.feed_error), style = MaterialTheme.typography.bodyLarge)
+                                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+                            }
+                            !state.endReached -> PinryLoadingIndicator()
+                            emptyText != null -> Text(emptyText, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }

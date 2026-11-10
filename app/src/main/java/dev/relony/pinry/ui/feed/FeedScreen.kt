@@ -57,10 +57,10 @@ fun FeedScreen(
             indicatorTopPadding = if (title == null) statusBar else 0.dp,
             modifier = Modifier.fillMaxSize(),
         ) {
-            val empty = state.items.isEmpty()
+            val empty = state.items.isEmpty() && header == null
             when {
                 empty && state.error != null -> Message(stringResource(R.string.feed_error), vm.pager::retry)
-                empty && state.endReached && header == null -> Message(stringResource(R.string.feed_empty))
+                empty && state.endReached -> Message(stringResource(R.string.feed_empty))
                 empty && !state.endReached -> Box(Modifier.fillMaxSize(), Alignment.Center) { PinryLoadingIndicator() }
                 else -> PinGrid(
                     state = state,
@@ -69,6 +69,7 @@ fun FeedScreen(
                     onOpen = onOpen,
                     contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = top, bottom = bottom + 8.dp),
                     header = header,
+                    emptyText = stringResource(R.string.feed_empty),
                 )
             }
         }
