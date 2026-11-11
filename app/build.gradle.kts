@@ -60,7 +60,7 @@ android {
     }
 
     lint {
-        // Compose is pinned to the version material3's Expressive alpha requires; Dependabot proposes updates.
+        // Compose is pinned to the version material3's Expressive alpha requires.
         disable += "GradleDependency"
     }
 }
