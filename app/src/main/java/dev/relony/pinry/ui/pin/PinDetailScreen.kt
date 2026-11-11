@@ -71,6 +71,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -205,13 +206,14 @@ private fun PinDetails(
     val corner by LocalNavAnimatedContentScope.current.transition.animateDp(label = "corner") { state ->
         if (state == EnterExitState.Visible) 0.dp else PinCardCorner
     }
-    Column(Modifier.bleed(GridEdge)) {
+    Column(Modifier.zIndex(1f).bleed(GridEdge)) {
         AsyncImage(
             model = rememberFullImageRequest(pin),
             contentDescription = pin.description?.takeIf { it.isNotBlank() }
                 ?: stringResource(R.string.pin_by, pin.submitter.username),
             contentScale = ContentScale.Crop,
             modifier = Modifier
+                .peekZoom()
                 .sharedPinImage(pin.id, corner)
                 .clip(RoundedCornerShape(corner))
                 .fillMaxWidth()
