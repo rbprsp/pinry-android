@@ -23,7 +23,7 @@ An unofficial Android app for [Pinry](https://github.com/pinry/pinry), the self-
 
 ## Features
 
-- Browse your Pinry in a masonry feed with infinite scroll, or by tag, user and board. Tap a pin to zoom into the full image, and swipe sideways to the next one.
+- Browse your Pinry in a masonry feed with infinite scroll, or by tag, user and board. Pinch a pin's picture to zoom it in place, or tap it for the full-screen viewer: swipe sideways to the next pin and down to close.
 - Pin from your gallery, from a URL, or from any app with Android's share sheet. Links to web pages use the page's preview image. HEIC and rotated phone photos are fixed before upload.
 - Edit and delete your pins, tag them with autocomplete, and manage boards (create, rename, make private, delete).
 - Download a pin's picture to your phone, or share the picture itself to other apps. Long-press any pin to save, download or share it without opening it.

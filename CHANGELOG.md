@@ -2,6 +2,21 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-11-11
+
+### Added
+
+- Pinch the picture on a pin's screen to zoom it in place. It goes back when you let go.
+- In the full-screen viewer, tap the picture to hide the buttons and swipe down to close it.
+
+### Changed
+
+- The full-screen viewer zooms further: up to five times the size that fits the screen, and more on large pictures. Double tap zooms to 2.5× around the spot you tapped, and back out again.
+
+### Fixed
+
+- The Profile tab keeps its header when pins can't be loaded, so Settings stays within reach without a connection.
+
 ## [0.3.0] - 2026-10-15
 
 ### Added
@@ -52,6 +67,7 @@ First release.
 - Material 3 Expressive design: colors from the wallpaper, a swatch or any hue, nine palette styles, light / dark / pure black, three grid densities; screens re-themed from each pin's image; shared-element transitions with predictive back.
 - Baseline Profile for faster startup and smoother scrolling.
 
+[0.4.0]: https://github.com/rbprsp/pinry-android/releases/tag/v0.4.0
 [0.3.0]: https://github.com/rbprsp/pinry-android/releases/tag/v0.3.0
 [0.2.0]: https://github.com/rbprsp/pinry-android/releases/tag/v0.2.0
 [0.1.1]: https://github.com/rbprsp/pinry-android/releases/tag/v0.1.1

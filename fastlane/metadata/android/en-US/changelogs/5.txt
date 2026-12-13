@@ -1,0 +1,1 @@
+The full-screen viewer zooms further, up to five times the size that fits the screen. Tap the picture to hide the buttons and swipe down to close the viewer. Pinch the picture on a pin's screen to zoom it without opening the viewer. The Profile tab keeps its Settings button when pins can't be loaded.
